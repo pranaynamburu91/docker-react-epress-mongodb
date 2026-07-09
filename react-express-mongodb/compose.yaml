@@ -37,11 +37,11 @@ services:
       expose:
         - "27017"
       volumes:
-          - ./data:/data/db
+          - mongo_data:/data/db
 networks:
   app-network:
-    driver: bridge
   db:
-    driver: bridge
+volumes:
+  mongo_data:
 
           
