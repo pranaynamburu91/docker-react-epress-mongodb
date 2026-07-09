@@ -22,25 +22,25 @@ services:
       restart: unless-stopped
       networks:
          - app-network
-         - db
+         - mongo
       volumes:
           - ./backend:/app
           - /app/node_modules
       depends_on:
-          - db
-    db:
+          - mongo
+    mongo:
       image: mongo:8.0.12
-      container_name: db
+      container_name: mongo
       restart: always
       networks:
-        - db
+        - mongo
       expose:
         - "27017"
       volumes:
           - mongo_data:/data/db1
 networks:
   app-network:
-  db:
+  mongo:
 volumes:
   mongo_data:
 
