@@ -24,6 +24,10 @@ app.use(express.static(path.join(__dirname, "public")));
 //  adding routes
 require("./routes")(app);
 
+app.get("/", (req, res) => {
+  res.status(200).json({ status: "ok", service: "backend" });
+});
+
 app.on("ready", () => {
   app.listen(3000, () => {
     console.log("Server is up on port", 3000);
